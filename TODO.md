@@ -1,5 +1,3 @@
-- Add a button to the file for hiding a changeset rather than having to press h. Same for comments pressing q.
-
 - Next to the latest diff / interdiff button, another previous diff button?
 - Some comments got weirdly moved, unclear why. Likely I expanded / hid some file / lines before / after. Didn't reoccur yet, perhaps fixed.
 - Show reviewed/rejected/clear for each file too?

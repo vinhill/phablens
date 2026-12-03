@@ -20,6 +20,7 @@ function runInjections() {
   _observer.disconnect();
   injectCommentPermalinks();
   injectGutterColumn();
+  injectInlineActionButtons();
   injectAnnotationGutter();
   _observer.observe(document.getElementById("differential-review-stage") || document.body, {
     childList: true,

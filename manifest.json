@@ -38,7 +38,8 @@
     }
   ],
   "web_accessible_resources": [
-    "src/annot-lens-page.js"
+    "src/annot-lens-page.js",
+    "src/diff-controls-page.js"
   ],
   "browser_specific_settings": {
     "gecko": {

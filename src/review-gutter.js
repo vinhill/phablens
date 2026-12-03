@@ -6,6 +6,31 @@ let _totalGutters = 0;
 let _reviewedGutters = 0;
 let _lastUnreviewedGutter = null;
 let _lastUnreviewedClickAt = null;
+let _diffControlsPagePromise = null;
+
+function ensureDiffControlsPageScript() {
+  _diffControlsPagePromise ||= new Promise((resolve, reject) => {
+    const script = document.createElement("script");
+    script.src = browser.runtime.getURL("src/diff-controls-page.js");
+    script.addEventListener("load", resolve);
+    script.addEventListener("error", () => {
+      script.remove();
+      _diffControlsPagePromise = null;
+      reject(new Error("Could not load Phabricator controls bridge"));
+    });
+    document.documentElement.append(script);
+  });
+  return _diffControlsPagePromise;
+}
+
+async function sendNativeDiffAction(changeset, action, payload = {}) {
+  await ensureDiffControlsPageScript();
+  const detail = cloneInto(
+    { action, changesetId: changeset.id, ...payload },
+    window.wrappedJSObject
+  );
+  window.dispatchEvent(new CustomEvent("phablens-native-diff-action", { detail }));
+}
 
 function nextState(current) {
   const idx = STATES.indexOf(current);
@@ -268,18 +293,111 @@ function setAllInTable(table, state) {
   }
 }
 
-function createFileButton(label, state, table) {
+function createButton(className, label, onClick) {
   const btn = document.createElement("button");
-  btn.className = "phablens-file-btn";
-  if (state) btn.setAttribute("data-state", state);
+  btn.className = className;
+  btn.type = "button";
   btn.setAttribute("data-phablens", "1");
   btn.textContent = label;
   btn.addEventListener("click", (e) => {
     e.preventDefault();
     e.stopPropagation();
-    setAllInTable(table, state);
+    onClick();
   });
   return btn;
+}
+
+function syncLabel(btn, target, options, getLabel) {
+  const update = () => {
+    const label = getLabel();
+    if (btn.textContent !== label) btn.textContent = label;
+  };
+  new MutationObserver(update).observe(target, options);
+  update();
+}
+
+function createFileButton(label, state, table) {
+  const btn = createButton("phablens-file-btn", label, () => setAllInTable(table, state));
+  if (state) btn.setAttribute("data-state", state);
+  return btn;
+}
+
+function sendFileAction(changeset, action, detail = {}) {
+  sendNativeDiffAction(changeset, action, detail).catch((error) => {
+    console.error(LOG_PREFIX, error);
+  });
+}
+
+function getInlineRows(changeset) {
+  return [...changeset.querySelectorAll('tr[data-sigil~="inline-row"]')];
+}
+
+function hasVisibleInline(changeset) {
+  return getInlineRows(changeset).some(
+    (row) => !row.classList.contains("inline-hidden")
+  );
+}
+
+function createFileVisibilityButton(changeset) {
+  const isHidden = () => changeset.classList.contains("changeset-content-hidden");
+  const btn = createButton("phablens-file-btn", "", () =>
+    sendFileAction(changeset, "set-file-visibility", { visible: isHidden() })
+  );
+  syncLabel(btn, changeset, { attributes: true, attributeFilter: ["class"] },
+    () => isHidden() ? "Show" : "Hide");
+  return btn;
+}
+
+function createFileCommentsButton(changeset) {
+  const btn = createButton("phablens-file-btn", "", () =>
+    sendFileAction(changeset, "set-comments-collapse", {
+      collapsed: hasVisibleInline(changeset),
+    })
+  );
+  syncLabel(
+    btn,
+    changeset,
+    { attributes: true, attributeFilter: ["class"], childList: true, subtree: true },
+    () => hasVisibleInline(changeset) ? "Hide comments" : "Show comments"
+  );
+  return btn;
+}
+
+function getInlineCommentId(row) {
+  const anchor = row.querySelector("a.differential-inline-comment-anchor");
+  const match = anchor && (anchor.name || anchor.id).match(
+    /(?:anchor-)?inline-(\d+)$/
+  );
+  return match ? match[1] : null;
+}
+
+function createInlineActionButton(changeset, commentId, collapsed) {
+  const kind = collapsed ? "hide" : "show";
+  return createButton(
+    `phablens-inline-action phablens-inline-${kind}-btn`,
+    collapsed ? "Hide" : "Show",
+    () => sendFileAction(changeset, "set-inline-collapse", { commentId, collapsed })
+  );
+}
+
+function injectInlineActionButtons() {
+  for (const changeset of document.querySelectorAll(
+    '[data-sigil="differential-changeset"]'
+  )) {
+    for (const row of getInlineRows(changeset)) {
+      if (row.dataset.phablensCommentButtons) continue;
+      const commentId = getInlineCommentId(row);
+      const head = row.querySelector(
+        ".differential-inline-comment-head .inline-head-right"
+      );
+      const summary = row.querySelector(".differential-inline-summary");
+      if (!commentId || !head || !summary) continue;
+
+      head.append(createInlineActionButton(changeset, commentId, true));
+      summary.append(createInlineActionButton(changeset, commentId, false));
+      row.dataset.phablensCommentButtons = "1";
+    }
+  }
 }
 
 function injectFileButtons(changeset, table) {
@@ -293,7 +411,9 @@ function injectFileButtons(changeset, table) {
   group.append(
     createFileButton("Clear", null, table),
     createFileButton("Reviewed", "reviewed", table),
-    createFileButton("Flagged", "flagged", table)
+    createFileButton("Flagged", "flagged", table),
+    createFileVisibilityButton(changeset),
+    createFileCommentsButton(changeset)
   );
   header.append(group);
 }

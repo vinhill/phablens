@@ -20,7 +20,8 @@ A narrow gutter column on each diff line lets you track review progress locally:
 - **Click** a line to mark it reviewed (green). Click again to flag it (red). Click again to clear.
 - **Click and drag** across multiple lines to mark a range at once.
 - **Right-click** to attach a local note.
-- A floating badge shows `N/M reviewed` progress. **Click the badge** to jump to the first line of the next unmarked block.
+- A floating badge shows `N/M reviewed` progress. **Click the badge** to jump through unreviewed blocks, then flagged lines.
+- Per-file controls can mark all lines, hide/show the changeset, and hide/show its comments. Each inline comment has its own Hide/Show control.
 
 Review state is stored per revision and diff or interdiff locally in the browser.
 

@@ -113,6 +113,23 @@ col.phablens-col {
   background: #a40e26;
 }
 
+.phablens-inline-action {
+  all: revert;
+  margin-left: 6px;
+  padding: 1px 5px;
+  border: 1px solid #d0d7de;
+  border-radius: 3px;
+  color: #24292f;
+  background: #f6f8fa;
+  font: 11px/1.4 -apple-system, BlinkMacSystemFont, sans-serif;
+  cursor: pointer;
+}
+
+.inline-hidden .phablens-inline-hide-btn,
+tr:not(.inline-hidden) .phablens-inline-show-btn {
+  display: none !important;
+}
+
 /* Note popover */
 .phablens-note-popover {
   position: absolute;
