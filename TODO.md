@@ -1,15 +1,12 @@
-TODO some comments got weirdly moved, unclear why. Likely I expanded / hid some file / lines before / after.
+- Extension icon, link to github repo from extension store?
+- If all lines are reviewed, clicking the x/y reviewed button should jump to the first red one
+- Floating buttons can overlap with submit button at the bottom of the page.
+- Add a button to the file for hiding a changeset rather than having to press h. Same for comments pressing q.
+- Show storage usage / clear it via an option?
 
-TODO next to the latest diff / interdiff button, another previous diff button
-
-TODO icon, link to github repo?
-
-TODO show reviewed/rejected/clear for each file too
-
-TODO if no lines are unreviewed, clicking the x/y reviewed button should perhaps jump to the first red one
-
-- Floating buttons can overlap with submit button
+- Next to the latest diff / interdiff button, another previous diff button?
+- Some comments got weirdly moved, unclear why. Likely I expanded / hid some file / lines before / after. Didn't reoccur yet, perhaps fixed.
+- Show reviewed/rejected/clear for each file too?
 - Its confusing that lines that weren't changed can still be reviewed
-- Add a button to the file for hiding a changeset rather than having to press h.
 - Carry over reviewed lines in _some_ ways between changes, perhaps mark them yellow
-- Show storage / clear it via an option
+- In the history view, show how the x/y progress for each id or whether we r+ed it.
