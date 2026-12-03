@@ -179,6 +179,17 @@ function applyState(cell, filePath, side, lineNum, state) {
   updateSummaryBadge();
 }
 
+function clearReviewView() {
+  if (_reviewData) _reviewData.lines = {};
+  _reviewedGutters = 0;
+  for (const gutter of document.querySelectorAll(".phablens-gutter")) {
+    gutter.removeAttribute("data-state");
+    gutter.removeAttribute("data-has-note");
+    gutter.removeAttribute("title");
+  }
+  updateSummaryBadge();
+}
+
 // --- Note popover ---
 
 function showNotePopover(cell, filePath, side, lineNum) {

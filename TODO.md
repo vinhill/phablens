@@ -1,8 +1,6 @@
-- Extension icon, link to github repo from extension store?
 - If all lines are reviewed, clicking the x/y reviewed button should jump to the first red one
 - Floating buttons can overlap with submit button at the bottom of the page.
 - Add a button to the file for hiding a changeset rather than having to press h. Same for comments pressing q.
-- Show storage usage / clear it via an option?
 
 - Next to the latest diff / interdiff button, another previous diff button?
 - Some comments got weirdly moved, unclear why. Likely I expanded / hid some file / lines before / after. Didn't reoccur yet, perhaps fixed.

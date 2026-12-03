@@ -3,14 +3,18 @@
   "name": "PhabLens",
   "version": "1.0.0",
   "description": "Phabricator code review features I wanted to have",
+  "homepage_url": "https://github.com/vinhill/phablens",
+  "icons": {
+    "48": "icons/phablens.svg",
+    "96": "icons/phablens.svg"
+  },
   "permissions": [
     "storage"
   ],
   "browser_action": {
-    "default_title": "PhabLens: Toggle Annotation Panel"
-  },
-  "background": {
-    "scripts": ["src/background.js"]
+    "default_title": "PhabLens",
+    "default_icon": "icons/phablens.svg",
+    "default_popup": "popup.html"
   },
   "content_scripts": [
     {

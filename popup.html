@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>PhabLens</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main>
+      <h1>PhabLens</h1>
+      <button id="toggle-panel" type="button">Toggle annotation panel</button>
+      <section aria-labelledby="storage-heading">
+        <h2 id="storage-heading">Review storage</h2>
+        <p id="storage-usage">Checking…</p>
+        <button id="clear-storage" type="button">Clear review data</button>
+      </section>
+      <p id="status" role="status" aria-live="polite"></p>
+    </main>
+    <script src="popup.js"></script>
+  </body>
+</html>

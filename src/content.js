@@ -36,6 +36,8 @@ async function init() {
   browser.runtime.onMessage.addListener((message) => {
     if (message.type === "toggle-annot-panel") {
       toggleAnnotationPanel();
+    } else if (message.type === "clear-review-data") {
+      clearReviewView();
     }
   });
 

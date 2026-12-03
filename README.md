@@ -27,7 +27,8 @@ Review state is stored per revision and diff or interdiff locally in the browser
 ### Annotation Mapping and Notes
 Load a JSON file to attach notes to code blocks and to visualize how code moved between files during refactoring diffs. Useful for reviewing refactorings, LLM generated code, or code that needs lots of explanation.
 
-- Click the **PhabLens** toolbar icon to open the annotation panel, then **Load JSON**.
+- Click the **PhabLens** toolbar icon to open its menu. Use **Toggle annotation panel**, then **Load JSON**.
+- The menu shows PhabLens review data usage and can clear it.
 - A second gutter column appears. Each annotation gets its own color from a cycling palette, so adjacent blocks are always visually distinct.
 - **Hover** any colored cell to see its index, category, and comment.
 - **Click** a linked annotation (ported/inlined/merged/split) to scroll to the counterpart in the diff.

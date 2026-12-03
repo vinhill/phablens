@@ -24,8 +24,13 @@ def main() -> None:
         )
 
     # Keep the archive rooted at manifest.json. The extension is plain JS, so
-    # only its manifest and runtime source directory are needed.
-    files = [MANIFEST, *sorted((ROOT / "src").rglob("*"))]
+    # only its manifest, popup, icons and runtime source directory are needed.
+    files = [
+        MANIFEST,
+        *sorted(ROOT.glob("popup.*")),
+        *sorted((ROOT / "icons").rglob("*")),
+        *sorted((ROOT / "src").rglob("*")),
+    ]
     files = [path for path in files if path.is_file()]
     with zipfile.ZipFile(output, "w", zipfile.ZIP_DEFLATED) as archive:
         for path in files:
