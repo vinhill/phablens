@@ -315,12 +315,19 @@ col.phablens-annot-col {
 }
 
 /* Summary badge */
-#phablens-summary,
-.phablens-diff-navigation {
+.phablens-floaters {
   position: fixed;
   bottom: 12px;
   right: 12px;
   z-index: 9999;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 8px;
+}
+
+#phablens-summary,
+.phablens-diff-navigation {
   background: #24292f;
   color: #fff;
   padding: 6px 12px;
@@ -332,7 +339,6 @@ col.phablens-annot-col {
 }
 
 .phablens-diff-navigation {
-  bottom: 48px;
   text-decoration: none;
 }
 
@@ -340,6 +346,28 @@ col.phablens-annot-col {
   background: #32383f;
   color: #fff;
   text-decoration: none;
+}
+
+.phablens-floaters-toggle {
+  display: none;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  background: #24292f;
+  color: #fff;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+  font: 600 16px/40px -apple-system, BlinkMacSystemFont, sans-serif;
+  cursor: pointer;
+}
+
+.phablens-near-comment-form .phablens-floaters-toggle {
+  display: block;
+}
+
+.phablens-near-comment-form:not(.phablens-floaters-expanded) > .phablens-floater-control {
+  display: none !important;
 }
 
 .phablens-gutter.phablens-flash {

@@ -365,9 +365,32 @@ function injectGutterColumn() {
 
 // --- Summary ---
 
+let _lastFlaggedGutter = null;
+let _lastFlaggedClickAt = null;
+
+function scrollToGutter(gutter) {
+  gutter.scrollIntoView({ behavior: "smooth", block: "center" });
+  gutter.classList.add("phablens-flash");
+  setTimeout(() => gutter.classList.remove("phablens-flash"), 1000);
+}
+
 function scrollToNextUnreviewed() {
   const gutters = [...document.querySelectorAll(".phablens-gutter")];
   const now = Date.now();
+  if (!gutters.some((g) => !g.getAttribute("data-state"))) {
+    const flagged = gutters.filter((g) => g.getAttribute("data-state") === "flagged");
+    if (flagged.length === 0) return;
+
+    const lastIndex = _lastFlaggedClickAt !== null && now - _lastFlaggedClickAt < 30000
+      ? gutters.indexOf(_lastFlaggedGutter)
+      : -1;
+    const next = flagged.find((g) => gutters.indexOf(g) > lastIndex) || flagged[0];
+    _lastFlaggedGutter = next;
+    _lastFlaggedClickAt = now;
+    scrollToGutter(next);
+    return;
+  }
+
   const lastIndex = _lastUnreviewedClickAt !== null &&
     now - _lastUnreviewedClickAt < 30000
     ? gutters.indexOf(_lastUnreviewedGutter)
@@ -389,9 +412,7 @@ function scrollToNextUnreviewed() {
     const g = gutters[(blockEnd + offset) % gutters.length];
     if (!g.getAttribute("data-state")) {
       _lastUnreviewedGutter = g;
-      g.scrollIntoView({ behavior: "smooth", block: "center" });
-      g.classList.add("phablens-flash");
-      setTimeout(() => g.classList.remove("phablens-flash"), 1000);
+      scrollToGutter(g);
       return;
     }
   }
@@ -402,11 +423,21 @@ function updateSummaryBadge() {
   if (!badge) {
     badge = document.createElement("div");
     badge.id = "phablens-summary";
+    badge.className = "phablens-floater-control";
     badge.setAttribute("data-phablens", "1");
-    badge.title = "Jump to next unmarked block (restarts after 30 seconds)";
+    badge.title = "Jump to next unreviewed block, then flagged line";
+    badge.setAttribute("role", "button");
+    badge.setAttribute("tabindex", "0");
     badge.addEventListener("click", scrollToNextUnreviewed);
-    document.body.append(badge);
+    badge.addEventListener("keydown", (event) => {
+      if (event.key === "Enter" || event.key === " ") {
+        event.preventDefault();
+        scrollToNextUnreviewed();
+      }
+    });
+    getFloatingControls().append(badge);
   }
   badge.textContent = `${_reviewedGutters}/${_totalGutters} reviewed`;
   badge.style.display = _totalGutters > 0 ? "block" : "none";
+  getFloatingControls();
 }

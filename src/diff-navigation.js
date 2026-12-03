@@ -54,9 +54,9 @@ function injectDiffNavigation() {
   if (!link) {
     link = document.createElement("a");
     link.id = "phablens-diff-navigation";
-    link.className = "phablens-diff-navigation";
+    link.className = "phablens-diff-navigation phablens-floater-control";
     link.setAttribute("data-phablens", "1");
-    document.body.append(link);
+    getFloatingControls().append(link);
   }
 
   link.href = href;
