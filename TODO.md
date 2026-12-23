@@ -4,3 +4,4 @@
 - Its confusing that lines that weren't changed can still be reviewed
 - Carry over reviewed lines in _some_ ways between changes, perhaps mark them yellow
 - In the history view, show how the x/y progress for each id or whether we r+ed it.
+- I wonder if we can integrate better with LLMs / the review lens and make it smoother. E.g. when we add comments, perhaps have a button to export them to claude and import responses back into the review, then the comments need to have a chat-like back and forth.
